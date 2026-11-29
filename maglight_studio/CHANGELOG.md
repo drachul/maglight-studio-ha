@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Fix startup crash (`unable to open database file`) when importing a `DEFAULT-DB-xx.db` from the app's config folder: it is now copied to the app's data folder before import.
+- Docs: the app's config folder is `/app_configs/<id>_maglight_studio/`.
+
 ## 0.1.1
 
 - Fix install failing with `pip: not found`: the base image is now set in the Dockerfile instead of `build.yaml`.

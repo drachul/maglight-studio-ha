@@ -35,9 +35,10 @@ Restart the app after changing options.
 Either:
 
 - Open the app, then use **Home Assistant → Import** to upload your `DEFAULT-DB-xx.db`, or
-- Before the first start, copy `DEFAULT-DB-xx.db` into the app's config folder,
-  `/addon_configs/<id>_maglight_studio/` (reachable with the Samba or File editor / Studio Code
-  Server apps). It is imported automatically when the library is empty.
+- Start the app once so it creates its config folder, `/app_configs/<id>_maglight_studio/`
+  (the app configs share in the Samba app, or `/app_configs` in the SSH or Studio Code Server apps;
+  File editor can't see it). Copy `DEFAULT-DB-xx.db` into it and restart the app. It is
+  imported automatically while the library is empty.
 
 ## Exporting to Home Assistant
 

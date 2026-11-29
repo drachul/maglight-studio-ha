@@ -3,6 +3,7 @@ import glob
 import json
 import logging
 import os
+import shutil
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("maglight.app")
@@ -48,10 +49,21 @@ else:
     env["HA_URL"] = env["HA_TOKEN"] = ""
 
 # First-start import: a DEFAULT-DB-xx.db dropped into this app's config folder
-# (/addon_configs/<id>_maglight_studio on the host)
+# (/app_configs/<id>_maglight_studio on the host). That folder is mounted
+# read-only and the app's database uses WAL mode, which SQLite can't open there
+# (it needs to create a -shm file next to it), so import from a copy in /data.
 seeds = sorted(glob.glob(os.path.join(APP_CONFIG, "DEFAULT-DB-*.db")))
+env.pop("APP_LIBRARY_DB", None)
 if seeds:
-    env["APP_LIBRARY_DB"] = seeds[-1]
+    data_dir = env.get("DATA_DIR", "/data")
+    copy = os.path.join(data_dir, "seed-import.db")
+    for leftover in glob.glob(copy + "*"):
+        os.remove(leftover)
+    try:
+        shutil.copyfile(seeds[-1], copy)
+        env["APP_LIBRARY_DB"] = copy
+    except OSError as e:
+        log.error("Can't read %s (%s); import it from the UI instead", seeds[-1], e)
 
 if env["MAGLIGHT_FAKE"] == "1":
     log.info("Fake device mode: commands are only logged")
@@ -59,7 +71,7 @@ elif not (env["DEVICE_ID"] and env["DEVICE_KEY"] and env["DEVICE_IP"]):
     log.warning("Controller not configured: set device_id, device_key and device_ip in the app options")
 log.info("HA config folder: %s; auto reload: %s; seed library: %s",
          env.get("HA_CONFIG_DIR") or "not written", "on" if env["HA_URL"] else "off",
-         env.get("APP_LIBRARY_DB") or "none")
+         seeds[-1] if env.get("APP_LIBRARY_DB") else "none")
 
 os.chdir("/srv")
 os.execvp("uvicorn", ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8099",
