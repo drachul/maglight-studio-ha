@@ -1,0 +1,30 @@
+configuration:
+  device_id:
+    name: Device ID
+    description: The controller's "id" from tinytuya's devices.json.
+  device_key:
+    name: Local key
+    description: The controller's "key" from tinytuya's devices.json. It changes every time the controller is re-paired.
+  device_ip:
+    name: Controller IP address
+    description: Give the controller a DHCP reservation so this doesn't change.
+  device_version:
+    name: Tuya protocol version
+    description: Leave at 3.5 unless you know your controller differs.
+  saved_pattern_entity:
+    name: Saved pattern entity
+    description: Tuya Local's "Saved pattern" select entity, used by the generated package.
+  reload_entity:
+    name: Reload entity
+    description: An entity of the Tuya Local lights device (the light. entity exists before the first export). Its config entry is reloaded after export.
+  write_ha_config:
+    name: Write files to Home Assistant
+    description: Write the Tuya Local device file and the package into your HA config folder. Turn off to only offer downloads.
+  auto_reload:
+    name: Reload Home Assistant after export
+    description: Reload Tuya Local, input_select and automations after writing the files.
+  fake_device:
+    name: Fake device
+    description: Run the UI without a controller; commands are only logged.
+network:
+  8099/tcp: Direct web UI access. Leave disabled to use the sidebar panel only; the UI has no login.

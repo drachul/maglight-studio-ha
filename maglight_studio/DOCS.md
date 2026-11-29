@@ -1,0 +1,69 @@
+# Maglight Studio
+
+## Before you start
+
+- Install [Tuya Local](https://github.com/make-all/tuya-local) (HACS) and add your lights
+  controller to it. The export writes a device file into Tuya Local's `devices` folder.
+- Get the controller's **device id** and **local key** (tinytuya's `devices.json`, fields `id`
+  and `key`). The key changes every time the controller is re-paired.
+- Give the controller a DHCP reservation so its IP stays the same.
+- Enable packages in `configuration.yaml`, then restart Home Assistant once:
+
+  ```yaml
+  homeassistant:
+    packages: !include_dir_named packages
+  ```
+
+## Configuration
+
+| Option | Description |
+| --- | --- |
+| `device_id` | Controller `id` from `devices.json` |
+| `device_key` | Controller local `key` from `devices.json` |
+| `device_ip` | Controller IP address |
+| `device_version` | Tuya protocol version, normally `3.5` |
+| `saved_pattern_entity` | Tuya Local's **Saved pattern** select, e.g. `select.magnificent_lights_saved_pattern` |
+| `reload_entity` | Any entity of the Tuya Local lights device, e.g. `light.magnificent_lights`; its config entry is reloaded after export |
+| `write_ha_config` | Write the export straight into your HA config folder (otherwise only downloads are offered) |
+| `auto_reload` | Reload Tuya Local, input_select and automations after export |
+| `fake_device` | Try the UI without a controller; commands are only logged |
+
+Restart the app after changing options.
+
+## Importing the Magnificent app's patterns
+
+Either:
+
+- Open the app, then use **Home Assistant → Import** to upload your `DEFAULT-DB-xx.db`, or
+- Before the first start, copy `DEFAULT-DB-xx.db` into the app's config folder,
+  `/addon_configs/<id>_maglight_studio/` (reachable with the Samba or File editor / Studio Code
+  Server apps). It is imported automatically when the library is empty.
+
+## Exporting to Home Assistant
+
+Tick **Include in Home Assistant export** on patterns (or the HA box next to a folder), open the
+**Home Assistant** panel and choose **Write to Home Assistant**. The app writes:
+
+- `custom_components/tuya_local/devices/magnificent_lighting_permanent.yaml`
+- `packages/maglight.yaml` (folder + pattern dropdowns and their automations)
+
+and then reloads Tuya Local, input selects and automations. Both files are regenerated on
+every export, so don't edit them by hand. HACS updates of Tuya Local replace its `devices`
+folder, so export again after updating Tuya Local.
+
+The very first export adds a new package, which Home Assistant only picks up after a restart;
+later exports reload without a restart.
+
+## Network and security
+
+The UI has no login. Through the sidebar it is protected by your Home Assistant login. The
+direct port (8099) is disabled by default; if you enable it on the **Network** tab, anyone on
+your network can control your lights and write to your HA config folder.
+
+The app needs to reach the controller on your LAN (Tuya local protocol, TCP 6668).
+
+## Disclaimer
+
+Maglight Studio is an independent, unofficial project. It is not affiliated with, endorsed by,
+or supported by Magnificent Lighting or Tuya. Use it at your own risk: sending unexpected
+commands could affect how your lights behave, and may affect warranty or installer support.
