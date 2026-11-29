@@ -25,4 +25,4 @@ COPY run.py /srv/run.py
 EXPOSE 8099
 CMD ["python", "/srv/run.py"]
 
-LABEL io.hass.type="addon" io.hass.version="0.1.2"
+LABEL io.hass.type="addon" io.hass.version="0.1.3"

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Show the sidebar panel to all users, not only administrators.
+
 ## 0.1.2
 
 - Fix startup crash (`unable to open database file`) when importing a `DEFAULT-DB-xx.db` from the app's config folder: it is now copied to the app's data folder before import.

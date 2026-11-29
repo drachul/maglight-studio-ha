@@ -57,7 +57,9 @@ later exports reload without a restart.
 
 ## Network and security
 
-The UI has no login. Through the sidebar it is protected by your Home Assistant login. The
+The UI has no login of its own. The sidebar panel is shown to every Home Assistant user, not
+only administrators, so anyone who can log in to Home Assistant can control your lights, edit
+patterns and write the exported files into your HA config folder. The
 direct port (8099) is disabled by default; if you enable it on the **Network** tab, anyone on
 your network can control your lights and write to your HA config folder.
 
