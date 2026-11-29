@@ -1,5 +1,6 @@
-ARG BUILD_FROM=python:3.12-slim-bookworm
-FROM ${BUILD_FROM}
+# Debian-based Python image on purpose: the Supervisor's default BUILD_FROM
+# (ghcr.io/home-assistant/base) is Alpine without Python, so it is not used.
+FROM python:3.12-slim-bookworm
 
 # Upstream Maglight Studio commit to package (bump with the app version)
 ARG MAGLIGHT_REF=12f1b924495e8a6eeb776747307ec22ded899eac
@@ -24,4 +25,4 @@ COPY run.py /srv/run.py
 EXPOSE 8099
 CMD ["python", "/srv/run.py"]
 
-LABEL io.hass.type="addon" io.hass.version="0.1.0"
+LABEL io.hass.type="addon" io.hass.version="0.1.1"

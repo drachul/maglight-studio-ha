@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Fix install failing with `pip: not found`: the base image is now set in the Dockerfile instead of `build.yaml`.
+
 ## 0.1.0
 
 - First release, packaging Maglight Studio at upstream commit `12f1b92`.
