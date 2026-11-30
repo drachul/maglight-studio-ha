@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Update to [Maglight Studio v0.2](https://github.com/drachul/maglight-studio/releases/tag/v0.2):
+  - New **Control** tab: power, brightness, speed, solid colour, the controller's live settings, setup and restart.
+  - New **Individual lights** tab: colour single bulbs, save groups and layouts, store a layout on the controller.
+  - The pattern preview starts from what the lights are probably showing, including the pattern last chosen in Home Assistant's Saved pattern select (read through the Supervisor, no token needed).
+
 ## 0.1.3
 
 - Show the sidebar panel to all users, not only administrators.

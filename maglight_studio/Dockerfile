@@ -2,8 +2,9 @@
 # (ghcr.io/home-assistant/base) is Alpine without Python, so it is not used.
 FROM python:3.12-slim-bookworm
 
-# Upstream Maglight Studio commit to package (bump with the app version)
-ARG MAGLIGHT_REF=12f1b924495e8a6eeb776747307ec22ded899eac
+# Upstream Maglight Studio release to package: v0.2, pinned by commit so a
+# moved tag can't change what gets built (bump with the app version)
+ARG MAGLIGHT_REF=700fc2396f5e52528700d19dc2aa98a0aa25e3ff
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DATA_DIR=/data
 WORKDIR /srv
@@ -25,4 +26,4 @@ COPY run.py /srv/run.py
 EXPOSE 8099
 CMD ["python", "/srv/run.py"]
 
-LABEL io.hass.type="addon" io.hass.version="0.1.3"
+LABEL io.hass.type="addon" io.hass.version="0.2.0"
