@@ -36,7 +36,10 @@ The app has three tabs:
 
 - **Control:** power, overall brightness, effect speed, solid colour, and the controller's live
   settings (bulb count, colour order, chip type, firmware), setup and restart. Bulb count and chip
-  type are saved on the controller, so change them with care.
+  type are saved on the controller, so change them with care. **Keep after restart** stores what
+  the lights are showing now, so it comes back after a power cut or restart; nothing else you
+  send (trying or playing patterns) is stored. The exported Tuya Local file has a matching
+  **Save to controller** button in Home Assistant.
 - **Individual lights:** select bulbs and colour them, save selections as groups and colourings
   as layouts. **Live** sends each change straight away, and a layout can be stored on the
   controller so it survives a power cycle.

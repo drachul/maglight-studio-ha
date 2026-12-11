@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Update to Maglight Studio [`291eb5d`](https://github.com/drachul/maglight-studio/commit/291eb5d52cf40807f5fdce6f28f8d6d86099adcc):
+  - New **Keep after restart** button on the Control tab. It stores what the lights are showing on the controller, so it comes back after a power cut or restart. Trying and playing patterns don't store anything, so a restart brings back the last kept state.
+  - Exported Tuya Local file gets a **Save to controller** button that does the same from Home Assistant.
+  - The controller only keeps changes once they're stored, and that includes deleted timers. Without it, a timer deleted in the Magnificent app can come back after a restart.
+  - The preview's "what's showing" check falls back to the package's folder and pattern dropdowns if the Saved pattern select is blank.
+
 ## 0.2.0
 
 - Update to [Maglight Studio v0.2](https://github.com/drachul/maglight-studio/releases/tag/v0.2):

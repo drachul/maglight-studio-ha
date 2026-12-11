@@ -9,5 +9,5 @@ then export them to Home Assistant through Tuya Local – right from the HA side
 - Editor with animated roofline preview, "try on house" and play
 - One-click export of the Tuya Local device file and an HA package, with automatic reload
 
-Packages [drachul/maglight-studio](https://github.com/drachul/maglight-studio) v0.2.
+Packages [drachul/maglight-studio](https://github.com/drachul/maglight-studio) commit `291eb5d` (after v0.2).
 An independent, unofficial project.
